@@ -8,7 +8,7 @@
 cloud) built for one job: capture the audio happening *around* the machine — a meeting, an interview,
 a session, a room — and hand back clean text, JSON with timecodes, and the audio itself.
 
-**v1.9.1** · Windows 10/11 x64 · BSD-3-Clause · ships as an installer **or** a single portable `.exe`
+**v1.9.3** · Windows 10/11 x64 · BSD-3-Clause · ships as an installer **or** a single portable `.exe`
 
 ---
 
@@ -175,17 +175,19 @@ a multilingual model in Settings.
 
 ## Status
 
-**v1.9.1 is built and verified on this machine.** It is the single change after v1.9.0: the
-frameless window now follows Tech Moca §10.16 exactly — the header is the `tm-titlebar` handle, and
-the document ends with `tm-window-controls` (26 px round faces, hairline glyphs, fixed at the
-window's top right above every overlay). v1.9.0 is Phase II of the Tech Moca redesign: the 11
+**v1.9.3 is built and verified on this machine.** It is the single change after v1.9.2: the
+transport button's label now follows the real recording state — idle reads `Record`, recording
+reads `Pause`, paused reads `Resume` (since the v1.7.0 single-button transport the label could get
+stuck on `Pause` whenever nothing was recording, e.g. after a refused record click with no session
+or after a stop). v1.9.2 made the AI checkup run live during a session; v1.9.1 brought the
+frameless window to Tech Moca §10.16; v1.9.0 is Phase II of the Tech Moca redesign: the 11
 earlier themes return as chroma-only skins, the window is frameless, and the app icon is the yellow
 cube mark. Phase I (v1.8.0) is the base design. Verified by real execution, not claims:
 
 | Check | Result |
 | --- | --- |
 | App boot | window renders at 820×1040, **0 page errors**; dev `--smoke` passes |
-| Smoke | floating settings geometry and 6 tabs, tab switching, arrow-key navigation, Escape/focus return, dark/light persistence, skin swap + persistence in both modes, frameless chrome (§10.16 drag strip, fixed 26 px faces, glyph/aria state, maximize/restore), engine-first model list, checkup gating, minimum-window scroll check |
+| Smoke | floating settings geometry and 6 tabs, tab switching, arrow-key navigation, Escape/focus return, dark/light persistence, skin swap + persistence in both modes, frameless chrome (§10.16 drag strip, fixed 26 px faces, glyph/aria state, maximize/restore), engine-first model list, checkup gating, record-button label state (v1.9.3), minimum-window scroll check |
 | Visualizer | 31/31 checks green with the Tech Moca palette and flat tiles; the canvas follows the active skin |
 | Skins | 11 skins × 2 modes pass the contrast gate (`tools/check-skins.js`); chroma-only, no layout movement |
 | UI | Tech Moca tokens; skins retint accent, status, chart and speaker colours; no gradients or glow |

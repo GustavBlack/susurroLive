@@ -248,7 +248,7 @@ function renderRecordControls() {
   record.classList.toggle('paused', S.paused);
   record.title = !S.recording ? 'Start recording' : S.paused ? 'Resume recording' : 'Pause recording';
   record.setAttribute('aria-label', record.title);
-  record.querySelector('.rec-label').textContent = S.paused ? 'Resume' : 'Pause';
+  record.querySelector('.rec-label').textContent = !S.recording ? 'Record' : S.paused ? 'Resume' : 'Pause';
   const end = $('btnEndSession');
   const pausedSession = S.recording && S.paused;
   end.classList.toggle('hidden', !pausedSession);

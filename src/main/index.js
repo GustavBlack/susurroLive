@@ -1598,6 +1598,29 @@ async function runSmoke() {
     send('recordState', { recording: false, paused: false });
     await new Promise((r) => setTimeout(r, 300));
 
+    // 2.8c) v1.9.3: the single-button transport label must follow the real state — idle reads
+    // "Record", recording reads "Pause", paused reads "Resume". Before the fix the label's
+    // ternary only branched on S.paused, so ANY idle re-render (a rejected record click with no
+    // session, or the recordState{recording:false} after a stop) left it stuck on "Pause".
+    // Driven through the same fake recordState events as 2.8b — the real renderer path.
+    send('recordState', { recording: true, paused: false });
+    await new Promise((r) => setTimeout(r, 250));
+    const labelRecording = await win.webContents.executeJavaScript(
+      'document.querySelector("#btnRecord .rec-label").textContent.trim()');
+    send('recordState', { recording: true, paused: true });
+    await new Promise((r) => setTimeout(r, 250));
+    const labelPaused = await win.webContents.executeJavaScript(
+      'document.querySelector("#btnRecord .rec-label").textContent.trim()');
+    send('recordState', { recording: false, paused: false });
+    await new Promise((r) => setTimeout(r, 250));
+    const labelIdle = await win.webContents.executeJavaScript(
+      'document.querySelector("#btnRecord .rec-label").textContent.trim()');
+    console.log('[smoke] record labels    :', JSON.stringify({ labelRecording, labelPaused, labelIdle }));
+    if (labelRecording !== 'Pause' || labelPaused !== 'Resume' || labelIdle !== 'Record') {
+      console.error('[smoke] FAILED: record button label does not follow state (idle must read Record)');
+      process.exitCode = 1;
+    }
+
     // restore the user's settings and leave the gate in its default (hidden) state.
     // The renderer's S.settings is only refreshed through its own input handlers, so
     // restore THROUGH the real inputs (their change handlers persist + re-render);
